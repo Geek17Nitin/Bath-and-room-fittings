@@ -130,6 +130,48 @@ header {
 .btn-white { background:white;color:#000; }
 .btn-outline { border:1px solid #777;color:white;background:transparent; }
 
+  .product-search {
+    display: flex;
+    align-items: center;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 5px 18px;
+    border: 1.5px solid #111;
+    border-radius: 50px;
+    background: #fff;
+    transition: 0.3s ease;
+}
+
+.product-search:hover,
+.product-search:focus-within {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+.search-icon {
+    font-size: 27px;
+    color: #000;
+    margin-right: 12px;
+}
+
+.product-search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 15px 5px;
+    font-size: 14px;
+    color: #000;
+    background: transparent;
+}
+
+.product-search button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    color: #000;
+}
+
 /* HERO */
 .hero {
   min-height:570px;
@@ -885,6 +927,16 @@ footer {
 
     </div>
   </section>
+
+  <div class="product-search">
+    <span class="search-icon">⌕</span>
+    <input
+        type="text"
+        id="productSearch"
+        placeholder="Search for faucets, showers, washbasins..."
+    >
+    <button id="clearSearch" onclick="clearProductSearch()">✕</button>
+</div>
 
   <!-- AUTOMATIC PREMIUM PRODUCT SLIDER -->
   <section class="product-showcase">
