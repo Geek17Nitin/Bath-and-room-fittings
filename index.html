@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bath And Room Fittings | Showroom & Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #000000;
+      --charcoal: #111111;
+      --surface: #f5f5f7;
+      --white: #ffffff;
+      --text-dark: #1d1d1f;
+      --text-muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.1);
+      --danger: #ff3b30;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--text-dark); overflow-x: hidden; }
+
+    /* Apple-style Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--black);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-logo img {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+      display: block;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 0.88rem; opacity: 0.85; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 1; }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-black { background: var(--black); color: var(--white); }
+    .btn-black:hover { background: #222; }
+    .btn-white { background: var(--white); color: var(--black); }
+    .btn-white:hover { background: #e5e5ea; }
+    .btn-ghost { background: transparent; color: var(--black); border: 1px solid var(--border); }
+
+    /* Owner-only Refill Banner */
+    #refill-banner {
+      display: none;
+      background: var(--black);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+      padding: 11px 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      letter-spacing: 0.01em;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Hero (Black Luxury) */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      padding: 88px 24px 92px;
+      text-align: center;
+    }
+    .hero-logo-wrap {
+      margin: 0 auto 28px;
+      max-width: 340px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-logo-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #a1a1a6;
+      margin-bottom: 14px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      max-width: 860px;
+      margin: 0 auto 18px;
+      animation: fadeUp 1s ease both;
+    }
+    .hero p {
+      color: #a1a1a6;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 620px;
+      margin: 0 auto 32px;
+      animation: fadeUp 1.15s ease both;
+    }
+    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: fadeUp 1.3s ease both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sections */
+    .section { max-width: 1160px; margin: 0 auto; padding: 88px 24px; }
+    .section-dark-wrap { background: var(--black); color: var(--white); }
+    .kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-muted); margin-bottom: 10px; }
+    .section-dark-wrap .kicker { color: #a1a1a6; }
+    .title { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; }
+    .subtitle { color: var(--text-muted); max-width: 620px; margin-bottom: 38px; }
+    .section-dark-wrap .subtitle { color: #a1a1a6; }
+
+    /* Showcase Strip */
+    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .showcase-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .showcase-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+    .showcase-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .showcase-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Catalog (Customer View - No exact stock numbers) */
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+    .item-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.3s ease;
+    }
+    .item-card:hover { transform: translateY(-4px); }
+    .item-brand { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); }
+    .item-name { font-size: 1.15rem; font-weight: 600; margin-top: 4px; }
+    .item-price { font-size: 1.1rem; font-weight: 700; }
+    .pill { font-size: 0.75rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .pill-ok { background: #eef9f1; color: #166534; }
+    .pill-out { background: #fff0f0; color: #991b1b; }
+    .pill-low { background: #fff8eb; color: #92400e; }
+
+    /* Owner & Location */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel {
+      background: #141416;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 32px;
+    }
+    .panel h3 { font-size: 1.35rem; margin-bottom: 12px; color: var(--white); }
+    .panel p { color: #a1a1a6; margin-bottom: 10px; }
+
+    /* Owner Private Dashboard */
+    #owner-dashboard { display: none; min-height: 80vh; background: var(--surface); }
+    .admin-bar {
+      background: var(--black);
+      color: var(--white);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
+    .stat span { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat h2 { font-size: 2rem; margin-top: 6px; }
+
+    .add-box { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 24px; }
+    .add-grid { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr auto; gap: 10px; margin-top: 12px; align-items: end; }
+    .add-grid label { display: block; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; }
+    .add-grid input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; }
+
+    .table-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: #fafafa; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .mini-btn { padding: 6px 11px; border-radius: 999px; border: none; font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-right: 4px; }
+    .b-sell { background: #ececef; color: var(--black); }
+    .b-refill { background: var(--black); color: var(--white); }
+    .b-del { background: #ffe5e5; color: #991b1b; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .modal-card { background: var(--white); border-radius: 24px; padding: 28px; width: 100%; max-width: 360px; }
+    .modal-card input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px; margin: 14px 0 10px; font-size: 1rem; }
+
+    footer { background: var(--black); color: #86868b; text-align: center; padding: 36px 24px; font-size: 0.85rem; }
+
+    @media (max-width: 860px) {
+      .split { grid-template-columns: 1fr; }
+      .add-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .add-grid { grid-template-columns: 1fr; }
+      .nav-links a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OWNER ONLY: Refill Alert -->
+  <div id="refill-banner"></div>
+
+  <header>
+    <div class="nav">
+      <a href="#top" class="brand-logo">
+        <!-- Aapka Exact Logo Image (logo.png) -->
+        <img src="logo.png" alt="Bath And Room Fittings Logo">
+        <span>Bath And Room Fittings</span>
+      </a>
+      <div class="nav-links" id="public-nav">
+        <a href="#brands">Companies</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About & Location</a>
+        <button class="btn btn-black" onclick="openLogin()">Owner Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CUSTOMER VIEW -->
+  <div id="customer-view">
+    <section class="hero" id="top">
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="Bath And Room Fittings">
+      </div>
+      <div class="hero-eyebrow">Bath And Room Fittings</div>
+      <h1>Precision crafted for modern spaces.</h1>
+      <p>Minimalist faucets, showers, vanities, and architectural room fittings—curated from trusted global and Indian brands.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn btn-white">Explore Collection</a>
+        <a href="#about" class="btn btn-ghost" style="color:#fff; border-color:rgba(255,255,255,0.28);">Visit Showroom</a>
+      </div>
+    </section>
+
+    <section class="section reveal" id="brands">
+      <div class="kicker">Authorized Brands</div>
+      <h2 class="title">Engineered to endure.</h2>
+      <p class="subtitle">Hamare showroom par in companies ke original bath aur room fittings available hain.</p>
+      <div class="showcase-grid">
+        <div class="showcase-card"><h3>Jaquar</h3><p>Brass faucets, diverters & wellness showers.</p></div>
+        <div class="showcase-card"><h3>Kohler</h3><p>Architectural basins, WCs & matte hardware.</p></div>
+        <div class="showcase-card"><h3>Grohe</h3><p>German-engineered mixers & concealed valves.</p></div>
+        <div class="showcase-card"><h3>Hindware</h3><p>Everyday bathware & modern room solutions.</p></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="collection" style="padding-top: 0;">
+      <div class="kicker">Showroom Catalog</div>
+      <h2 class="title">Featured Fittings</h2>
+      <p class="subtitle">Availability status dekhein. Exact stock aur internal refill alerts sirf owner ke paas rehte hain.</p>
+      <div class="catalog-grid" id="customer-catalog"></div>
+    </section>
+
+    <div class="section-dark-wrap" id="about">
+      <section class="section reveal">
+        <div class="kicker">Founder & Location</div>
+        <h2 class="title" style="color:#fff;">Designed around trust.</h2>
+        <div class="split" style="margin-top: 28px;">
+          <div class="panel">
+            <h3>About Bath And Room Fittings</h3>
+            <p><strong>Owner:</strong> Rajesh Kumar (Yahan apna naam likhein)</p>
+            <p>Homes, hotels, aur architects ke liye durable bath & room fittings, transparent pricing, aur genuine warranty support.</p>
+            <p><strong>Hours:</strong> Mon–Sat, 10:00 AM – 8:30 PM</p>
+          </div>
+          <div class="panel">
+            <h3>Showroom Location</h3>
+            <p>Main Market Road, Near Gandhi Chowk, Bihar – 800001</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <a href="https://maps.google.com" target="_blank" class="btn btn-white" style="margin-top:10px;">Open Google Maps</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- OWNER PRIVATE PANEL -->
+  <div id="owner-dashboard">
+    <div class="admin-bar">
+      <div>
+        <strong>Bath And Room Fittings — Private Stock & Refill Control</strong>
+        <div style="font-size:0.82rem; color:#a1a1a6;">Customers ko yeh numbers aur alerts nahi dikhte.</div>
+      </div>
+      <button class="btn btn-white" onclick="logoutOwner()">Logout to Customer View</button>
+    </div>
+
+    <div class="section" style="padding-top: 36px;">
+      <div class="stats">
+        <div class="stat"><span>Total SKUs</span><h2 id="st-sku">0</h2></div>
+        <div class="stat"><span>Units in Stock</span><h2 id="st-units">0</h2></div>
+        <div class="stat"><span>Refill Alerts</span><h2 id="st-alerts">0</h2></div>
+      </div>
+
+      <div class="add-box">
+        <h3>Add Fitting to Inventory</h3>
+        <form id="add-form" class="add-grid">
+          <div><label>Item Name</label><input id="f-name" placeholder="e.g. Rain Shower 12-inch" required></div>
+          <div><label>Company</label><input id="f-brand" placeholder="e.g. Kohler" required></div>
+          <div><label>Price (₹)</label><input id="f-price" type="number" min="0" required></div>
+          <div><label>Stock Qty</label><input id="f-qty" type="number" min="0" required></div>
+          <div><label>Refill Alert ≤</label><input id="f-min" type="number" min="1" value="4" required></div>
+          <button class="btn btn-black" type="submit">Add</button>
+        </form>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Company</th>
+              <th>Price</th>
+              <th>Exact Stock</th>
+              <th>Status</th>
+              <th>Manage</th>
+            </tr>
+          </thead>
+          <tbody id="inv-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN MODAL -->
+  <div class="modal" id="pin-modal">
+    <div class="modal-card">
+      <h3>Owner Access</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">PIN daalein (Default: <b>1234</b>)</p>
+      <input type="password" id="pin-input" placeholder="••••">
+      <div id="pin-err" style="color:var(--danger); font-size:0.82rem; display:none; margin-bottom:8px;">Galat PIN.</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-black" style="flex:1;" onclick="checkPin()">Unlock</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeLogin()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2027 Bath And Room Fittings • Showroom & Authorized Dealer</footer>
+
+  <script>
+    const OWNER_PIN = '1234';
+    const KEY = 'bath_room_fittings_inventory_v1';
+    const defaults = [
+      { id: 1, name: 'Single Lever Basin Mixer', brand: 'Jaquar', price: 3450, qty: 14, min: 4 },
+      { id: 2, name: 'Matte Black Rain Shower', brand: 'Kohler', price: 8900, qty: 2, min: 4 },
+      { id: 3, name: 'Concealed Diverter Body', brand: 'Grohe', price: 6200, qty: 0, min: 3 },
+      { id: 4, name: 'Rimless Wall-Hung WC', brand: 'Hindware', price: 11400, qty: 7, min: 2 }
+    ];
+
+    let items = JSON.parse(localStorage.getItem(KEY)) || defaults;
+    let ownerActive = false;
+
+    function openLogin() {
+      document.getElementById('pin-modal').style.display = 'flex';
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-err').style.display = 'none';
+    }
+    function closeLogin() { document.getElementById('pin-modal').style.display = 'none'; }
+
+    function checkPin() {
+      if (document.getElementById('pin-input').value === OWNER_PIN) {
+        ownerActive = true;
+        closeLogin();
+        document.getElementById('customer-view').style.display = 'none';
+        document.getElementById('public-nav').style.display = 'none';
+        document.getElementById('owner-dashboard').style.display = 'block';
+        render();
+      } else {
+        document.getElementById('pin-err').style.display = 'block';
+      }
+    }
+
+    function logoutOwner() {
+      ownerActive = false;
+      document.getElementById('owner-dashboard').style.display = 'none';
+      document.getElementById('refill-banner').style.display = 'none';
+      document.getElementById('customer-view').style.display = 'block';
+      document.getElementById('public-nav').style.display = 'flex';
+      render();
+    }
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(items));
+      render();
+    }
+
+    function render() {
+      const cat = document.getElementById('customer-catalog');
+      cat.innerHTML = '';
+      items.forEach(it => {
+        const avail = it.qty > 0;
+        const el = document.createElement('div');
+        el.className = 'item-card';
+        el.innerHTML = `
+          <div>
+            <div class="item-brand">${it.brand}</div>
+            <div class="item-name">${it.name}</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="item-price">₹${it.price}</div>
+            <span class="pill ${avail ? 'pill-ok' : 'pill-out'}">${avail ? 'Available' : 'Out of Stock'}</span>
+          </div>
+        `;
+        cat.appendChild(el);
+      });
+
+      const body = document.getElementById('inv-body');
+      const banner = document.getElementById('refill-banner');
+      body.innerHTML = '';
+      let units = 0, alerts = [];
+
+      items.forEach(it => {
+        units += it.qty;
+        let cls = 'pill-ok', txt = 'In Stock';
+        if (it.qty === 0) {
+          cls = 'pill-out'; txt = 'Out of Stock';
+          alerts.push(`${it.name} (0 left)`);
+        } else if (it.qty <= it.min) {
+          cls = 'pill-low'; txt = `Low (≤ ${it.min})`;
+          alerts.push(`${it.name} (${it.qty} left)`);
+        }
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${it.name}</strong></td>
+          <td>${it.brand}</td>
+          <td>₹${it.price}</td>
+          <td><strong>${it.qty}</strong></td>
+          <td><span class="pill ${cls}">${txt}</span></td>
+          <td>
+            <button class="mini-btn b-sell" onclick="mod(${it.id}, -1)">-1</button>
+            <button class="mini-btn b-refill" onclick="mod(${it.id}, 5)">+5</button>
+            <button class="mini-btn b-del" onclick="del(${it.id})">Delete</button>
+          </td>
+        `;
+        body.appendChild(tr);
+      });
+
+      document.getElementById('st-sku').textContent = items.length;
+      document.getElementById('st-units').textContent = units;
+      document.getElementById('st-alerts').textContent = alerts.length;
+
+      if (ownerActive && alerts.length > 0) {
+        banner.style.display = 'block';
+        banner.textContent = `Refill Alert: ${alerts.join(' • ')}`;
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    function mod(id, d) {
+      items = items.map(x => x.id === id ? { ...x, qty: Math.max(0, x.qty + d) } : x);
+      save();
+    }
+    function del(id) {
+      items = items.filter(x => x.id !== id);
+      save();
+    }
+
+    document.getElementById('add-form').addEventListener('submit', e => {
+      e.preventDefault();
+      items.unshift({
+        id: Date.now(),
+        name: document.getElementById('f-name').value.trim(),
+        brand: document.getElementById('f-brand').value.trim(),
+        price: Number(document.getElementById('f-price').value),
+        qty: Number(document.getElementById('f-qty').value),
+        min: Number(document.getElementById('f-min').value)
+      });
+      e.target.reset();
+      document.getElementById('f-min').value = 4;
+      save();
+    });
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    render();
+  </script>
+</body>
+</html>
